@@ -1,0 +1,27 @@
+{
+  "packageId": "app.auri.music",
+  "host": "ais-pre-fplx6rrmd5db3pjyv5ezo2-561888240770.us-east1.run.app",
+  "name": "AURI",
+  "launcherName": "AURI",
+  "themeColor": "#070B14",
+  "navigationColor": "#070B14",
+  "backgroundColor": "#070B14",
+  "enableNotifications": true,
+  "startUrl": "/",
+  "iconUrl": "/pwa-512x512.png",
+  "maskableIconUrl": "/pwa-maskable-512x512.png",
+  "appVersionName": "1.0.0",
+  "appVersionCode": 1,
+  "shortcuts": [],
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "/manifest.json",
+  "fallbackType": "customtabs",
+  "features": {
+    "playBilling": {
+      "enabled": false
+    }
+  },
+  "alphaDependencies": {
+    "enabled": false
+  }
+}

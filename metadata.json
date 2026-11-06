@@ -1,0 +1,6 @@
+{
+  "name": "AURI — Rede Social Musical",
+  "description": "Aplicativo musical e rede social com estética Midnight Blue que une música, amizade e conexões sonoras.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
