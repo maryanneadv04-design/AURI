@@ -1,3 +1,4 @@
+
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { UserProfile } from '../types';
 import { CURRENT_USER } from '../data/mockData';
@@ -14,32 +15,45 @@ interface AuthContextType {
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
 const STORAGE_KEY = 'auri_user_auth';
+
+const createGuestUser = (): UserProfile => ({
+  ...CURRENT_USER,
+  id: 'guest',
+  name: 'Visitante Musical',
+  username: 'visitante',
+  bio: '',
+  currentVibe: '',
+  topGenres: [],
+  topArtists: [],
+  musicalAffinity: 0,
+  playlists: [],
+  followersCount: 0,
+  followingCount: 0,
+  statusText: 'Visitante',
+  email: '',
+  nowPlaying: undefined,
+  bannerUrl: undefined,
+});
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<UserProfile>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        return JSON.parse(saved);
+        return { ...createGuestUser(), ...JSON.parse(saved) };
       }
-    } catch {
-      // fallback
-    }
-    return CURRENT_USER;
+    } catch {}
+    return createGuestUser();
   });
 
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        const parsed = JSON.parse(saved);
-        return !!parsed.email;
+        return !!JSON.parse(saved).email;
       }
-    } catch {
-      // fallback
-    }
+    } catch {}
     return false;
   });
 
@@ -47,15 +61,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   useEffect(() => {
     try {
-      if (isAuthenticated && user.email) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
-      } else {
-        localStorage.removeItem(STORAGE_KEY);
-      }
-    } catch {
-      // ignore
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(user));
+    } catch (error) {
+      console.error('Não foi possível salvar o perfil:', error);
     }
-  }, [user, isAuthenticated]);
+  }, [user]);
 
   const openLoginModal = () => setIsLoginModalOpen(true);
   const closeLoginModal = () => setIsLoginModalOpen(false);
@@ -63,10 +73,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const loginWithEmail = async (email: string, name?: string): Promise<boolean> => {
     const formattedEmail = email.trim();
     const username = formattedEmail.split('@')[0] || 'ouvinte';
-    const displayName = name?.trim() || username.charAt(0).toUpperCase() + username.slice(1);
+    const displayName =
+      name?.trim() ||
+      username.charAt(0).toUpperCase() + username.slice(1);
 
     const updatedUser: UserProfile = {
-      ...CURRENT_USER,
+      ...createGuestUser(),
+      id: `local-${username}`,
       name: displayName,
       username: username.replace(/[^a-zA-Z0-9_.]/g, ''),
       email: formattedEmail,
@@ -81,12 +94,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const logout = () => {
     setIsAuthenticated(false);
-    setUser({
-      ...CURRENT_USER,
-      name: 'Visitante Musical',
-      username: 'visitante',
-      email: '',
-    });
+    setUser(createGuestUser());
   };
 
   const updateProfile = (data: Partial<UserProfile>) => {
@@ -116,3 +124,4 @@ export const useAuth = () => {
   if (!ctx) throw new Error('useAuth must be used within AuthProvider');
   return ctx;
 };
+
