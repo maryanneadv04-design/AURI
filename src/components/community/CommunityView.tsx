@@ -298,9 +298,9 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
                     className="w-10 h-10 rounded-full object-cover border border-sky-400/30 cursor-pointer"
                     referrerPolicy="no-referrer"
                     onClick={() => {
-                      if (post.author.id !== CURRENT_USER.id) {
-                        onSelectUserForChat(post.author);
-                      }
+                    if (post.author.id !== user.id) {
+                      onSelectUserForChat(post.author);
+                      } 
                     }}
                   />
                   <div>
