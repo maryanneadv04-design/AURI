@@ -20,7 +20,7 @@ import { getArtistByNameOrId } from './data/mockData';
 
 export function AppContent() {
   const [activeTab, setActiveTab] = useState<NavTab>('home');
-  const [selectedChatUser, setSelectedChatUser] = useState<UserProfile | null>(MOCK_USERS[0]);
+  const [selectedChatUser, setSelectedChatUser] = useState<UserProfile | null>(null); 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchInitialQuery, setSearchInitialQuery] = useState('');
   const [unreadMessagesCount, setUnreadMessagesCount] = useState<number>(2);
