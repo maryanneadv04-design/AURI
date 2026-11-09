@@ -89,9 +89,9 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
         if (p.id === postId) {
           const newComment = {
             id: `c-${Date.now()}`,
-            authorName: CURRENT_USER.name,
-            authorUsername: CURRENT_USER.username,
-            authorAvatar: CURRENT_USER.avatar,
+            authorName: user.name,
+            authorUsername: user.username,
+            authorAvatar: user.avatar,
             content: text,
             createdAt: 'Agora mesmo',
             likes: 0,
