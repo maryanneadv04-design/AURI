@@ -110,6 +110,20 @@ const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
                   referrerPolicy="no-referrer"
                 />
                 <span className="absolute bottom-1 right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-white dark:border-[#070B14]" />
+<label
+  htmlFor="profile-avatar-upload"
+  className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 px-3 py-1 rounded-full bg-sky-600 text-white text-[10px] font-semibold cursor-pointer shadow-lg whitespace-nowrap"
+>
+  Alterar foto
+</label>
+
+<input
+  id="profile-avatar-upload"
+  type="file"
+  accept="image/*"
+  onChange={handleAvatarChange}
+  className="hidden"
+/>
               </div>
 
               <div>
