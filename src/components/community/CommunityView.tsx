@@ -48,7 +48,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
 
     const newPost: Post = {
       id: `post-${Date.now()}`,
-      author: CURRENT_USER,
+      author: user, 
       content: newPostContent.trim(),
       attachedTrack: selectedAttachedTrack || undefined,
       vibeTag: selectedVibeTag,
