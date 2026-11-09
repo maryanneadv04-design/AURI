@@ -25,7 +25,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
 
   const [posts, setPosts] = useState<Post[]>([]); 
   const [newPostContent, setNewPostContent] = useState('');
-  const [selectedAttachedTrack, setSelectedAttachedTrack] = useState<Track | null>(MOCK_TRACKS[0]);
+  const [selectedAttachedTrack, setSelectedAttachedTrack] = useState<Track | null>(null); 
   const [showTrackPicker, setShowTrackPicker] = useState(false);
   const [selectedVibeTag, setSelectedVibeTag] = useState('Descoberta Noturna');
   const [commentInputs, setCommentInputs] = useState<Record<string, string>>({});
