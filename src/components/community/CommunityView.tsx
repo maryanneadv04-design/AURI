@@ -23,7 +23,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
 }) => {
   const { playTrack, currentTrack, isPlaying } = useAudio();
 
-  const [posts, setPosts] = useState<Post[]>(MOCK_POSTS);
+  const [posts, setPosts] = useState<Post[]>([]); 
   const [newPostContent, setNewPostContent] = useState('');
   const [selectedAttachedTrack, setSelectedAttachedTrack] = useState<Track | null>(MOCK_TRACKS[0]);
   const [showTrackPicker, setShowTrackPicker] = useState(false);
