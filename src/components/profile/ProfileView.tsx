@@ -49,6 +49,31 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onOpenCreatePlaylist }
 
   setIsEditing(false);
 };
+const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const file = e.target.files?.[0];
+
+  if (!file) return;
+
+  if (!file.type.startsWith('image/')) {
+    alert('Selecione uma imagem válida.');
+    return;
+  }
+
+  if (file.size > 1024 * 1024) {
+    alert('Escolha uma imagem de até 1 MB.');
+    return;
+  }
+
+  const reader = new FileReader();
+
+  reader.onload = () => {
+    if (typeof reader.result === 'string') {
+      updateProfile({ avatar: reader.result });
+    }
+  };
+
+  reader.readAsDataURL(file);
+};
 
   const handleShareProfile = () => {
     navigator.clipboard?.writeText(
