@@ -16,7 +16,7 @@ import { MessagesView } from './components/messages/MessagesView';
 import { PlaylistsView } from './components/playlists/PlaylistsView';
 import { ProfileView } from './components/profile/ProfileView';
 import { UserProfile, Artist } from './types';
-import { MOCK_USERS, getArtistByNameOrId } from './data/mockData';
+import { getArtistByNameOrId } from './data/mockData';
 
 export function AppContent() {
   const [activeTab, setActiveTab] = useState<NavTab>('home');
