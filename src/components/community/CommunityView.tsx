@@ -10,8 +10,9 @@ import {
   Check,
 } from 'lucide-react';
 import { Post, Track, UserProfile } from '../../types';
-import { MOCK_POSTS, CURRENT_USER, MOCK_TRACKS, AURI_IMAGES } from '../../data/mockData';
+import { MOCK_TRACKS, AURI_IMAGES } from '../../data/mockData';
 import { useAudio } from '../../context/AudioContext';
+import { useAuth } from '../../context/AuthContext';
 
 interface CommunityViewProps {
   onSelectUserForChat: (user: UserProfile) => void;
