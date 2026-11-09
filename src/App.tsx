@@ -23,8 +23,8 @@ export function AppContent() {
   const [selectedChatUser, setSelectedChatUser] = useState<UserProfile | null>(null); 
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchInitialQuery, setSearchInitialQuery] = useState('');
-  const [unreadMessagesCount, setUnreadMessagesCount] = useState<number>(2);
-  const [unreadCommunityCount, setUnreadCommunityCount] = useState<number>(3);
+  const [unreadMessagesCount, setUnreadMessagesCount] = useState<number>(0);
+const [unreadCommunityCount, setUnreadCommunityCount] = useState<number>(0); 
   const [selectedArtist, setSelectedArtist] = useState<Artist | null>(null);
   const [isArtistModalOpen, setIsArtistModalOpen] = useState(false);
 
