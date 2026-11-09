@@ -36,16 +36,19 @@ export const ProfileView: React.FC<ProfileViewProps> = ({ onOpenCreatePlaylist }
 
   const likedTracks = MOCK_TRACKS.filter(t => likedTrackIds.includes(t.id));
 
-  const handleSaveProfile = (e: React.FormEvent) => {
-    e.preventDefault();
-    updateProfile({
-      name: editName.trim() || user.name,
-      bio: editBio.trim() || user.bio,
-      currentVibe: editVibe.trim() || user.currentVibe,
-      topArtists: editTopArtists.split(',').map(a => a.trim()).filter(Boolean),
-    });
-    setIsEditing(false);
-  };
+  const handleSaveProfile = () => {
+  updateProfile({
+    name: editName.trim(),
+    bio: editBio.trim(),
+    currentVibe: editVibe.trim(),
+    topArtists: editTopArtists
+      .split(',')
+      .map(a => a.trim())
+      .filter(Boolean),
+  });
+
+  setIsEditing(false);
+};
 
   const handleShareProfile = () => {
     navigator.clipboard?.writeText(
