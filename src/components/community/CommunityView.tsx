@@ -22,6 +22,7 @@ export const CommunityView: React.FC<CommunityViewProps> = ({
   onSelectUserForChat,
 }) => {
   const { playTrack, currentTrack, isPlaying } = useAudio();
+const { user } = useAuth();
 
   const [posts, setPosts] = useState<Post[]>([]); 
   const [newPostContent, setNewPostContent] = useState('');
