@@ -1,7 +1,6 @@
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { UserProfile } from '../types';
-import { CURRENT_USER } from '../data/mockData';
 
 interface AuthContextType {
   user: UserProfile;
@@ -18,10 +17,10 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 const STORAGE_KEY = 'auri_user_auth';
 
 const createGuestUser = (): UserProfile => ({
-  ...CURRENT_USER,
   id: 'guest',
   name: 'Visitante Musical',
   username: 'visitante',
+  avatar: '',
   bio: '',
   currentVibe: '',
   topGenres: [],
@@ -32,8 +31,6 @@ const createGuestUser = (): UserProfile => ({
   followingCount: 0,
   statusText: 'Visitante',
   email: '',
-  nowPlaying: undefined,
-  bannerUrl: undefined,
 });
 
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -43,18 +40,20 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (saved) {
         return { ...createGuestUser(), ...JSON.parse(saved) };
       }
-    } catch {}
+    } catch (error) {
+      console.error('Erro ao carregar perfil:', error);
+    }
+
     return createGuestUser();
   });
 
   const [isAuthenticated, setIsAuthenticated] = useState<boolean>(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        return !!JSON.parse(saved).email;
-      }
-    } catch {}
-    return false;
+      return saved ? !!JSON.parse(saved).email : false;
+    } catch {
+      return false;
+    }
   });
 
   const [isLoginModalOpen, setIsLoginModalOpen] = useState(false);
@@ -73,6 +72,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const loginWithEmail = async (email: string, name?: string): Promise<boolean> => {
     const formattedEmail = email.trim();
     const username = formattedEmail.split('@')[0] || 'ouvinte';
+
     const displayName =
       name?.trim() ||
       username.charAt(0).toUpperCase() + username.slice(1);
@@ -89,6 +89,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setUser(updatedUser);
     setIsAuthenticated(true);
     setIsLoginModalOpen(false);
+
     return true;
   };
 
@@ -121,7 +122,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
 export const useAuth = () => {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used within AuthProvider');
+
+  if (!ctx) {
+    throw new Error('useAuth must be used within AuthProvider');
+  }
+
   return ctx;
 };
+
 
