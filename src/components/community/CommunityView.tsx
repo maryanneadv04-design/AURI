@@ -161,8 +161,8 @@ const { user } = useAuth();
       <div className="rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#0B132B]/80 p-4 sm:p-5 shadow-sm space-y-4">
         <div className="flex items-start gap-3">
           <img
-            src={CURRENT_USER.avatar}
-            alt={CURRENT_USER.name}
+            src={user.avatar}
+            alt={user.name}
             className="w-10 h-10 rounded-full object-cover border border-sky-400/30 shrink-0"
             referrerPolicy="no-referrer"
           />
