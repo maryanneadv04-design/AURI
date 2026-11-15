@@ -325,88 +325,37 @@ export const HomeView: React.FC<HomeViewProps> = ({
         )}
       </section>
 
-      {/* 2. Musical Affinity Section: Conexões por Sintonia Musical */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
-              <Users className="w-4 h-4" />
-              <span>Sintonia AURI</span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold font-display text-slate-900 dark:text-white mt-0.5">
-              Pessoas com gostos semelhantes aos seus
-            </h2>
-          </div>
-          <button
-            onClick={() => onNavigate('community')}
-            className="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline"
-          >
-            Ver todos
-          </button>
-        </div>
+     
+{/* 2. Musical Affinity Section */}
+<section className="space-y-4">
+  <div className="flex items-center justify-between">
+    <div>
+      <div className="flex items-center gap-2 text-xs font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
+        <Users className="w-4 h-4" />
+        <span>Sintonia AURI</span>
+      </div>
+      <h2 className="text-xl sm:text-2xl font-bold font-display text-slate-900 dark:text-white mt-0.5">
+        Conexões musicais
+      </h2>
+    </div>
+    <button
+      onClick={() => onNavigate('community')}
+      className="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline"
+    >
+      Explorar
+    </button>
+  </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {MOCK_USERS.map((user) => (
-            <div
-              key={user.id}
-              className="p-4 sm:p-5 rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#0B132B]/60 hover:border-sky-400/40 dark:hover:border-sky-500/30 transition-all shadow-sm hover:shadow-md"
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="relative">
-                    <img
-                      src={user.avatar}
-                      alt={user.name}
-                      className="w-12 h-12 rounded-full object-cover border border-sky-400/30"
-                      referrerPolicy="no-referrer"
-                    />
-                    <span className="absolute -bottom-1 -right-1 px-1.5 py-0.2 rounded-full bg-sky-500 text-white text-[9px] font-bold">
-                      {user.musicalAffinity}%
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-                      {user.name}
-                    </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400">
-                      @{user.username}
-                    </p>
-                  </div>
-                </div>
-
-                <button
-                  onClick={() => onSelectUserForChat(user)}
-                  className="px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-50 dark:bg-sky-950/70 text-sky-600 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900/60 transition-colors"
-                >
-                  Conversar
-                </button>
-              </div>
-
-              <p className="text-xs text-slate-600 dark:text-slate-300 mt-3 line-clamp-2">
-                {user.bio}
-              </p>
-
-              {user.nowPlaying && (
-                <div
-                  onClick={() => playTrack(user.nowPlaying!)}
-                  className="mt-3.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 flex items-center justify-between cursor-pointer group"
-                >
-                  <div className="flex items-center gap-2 min-w-0">
-                    <Headphones className="w-3.5 h-3.5 text-sky-500 shrink-0" />
-                    <div className="min-w-0">
-                      <span className="text-[10px] text-slate-400 block">Ouvindo agora</span>
-                      <p className="text-xs font-medium text-slate-800 dark:text-slate-200 truncate group-hover:text-sky-500 transition-colors">
-                        {user.nowPlaying.title} · {user.nowPlaying.artist}
-                      </p>
-                    </div>
-                  </div>
-                  <Play className="w-3.5 h-3.5 text-slate-400 group-hover:text-sky-500 transition-colors shrink-0" />
-                </div>
-              )}
-            </div>
-          ))}
-        </div>
-      </section>
+  <div className="p-8 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center">
+    <Users className="w-8 h-8 mx-auto mb-3 text-sky-500" />
+    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+      Suas conexões começam aqui
+    </h3>
+    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
+      Quando novos usuários fizerem parte da AURI, suas conexões musicais aparecerão neste espaço.
+    </p>
+  </div>
+</section>
 
       {/* 3. Musical Exploration & Discovery */}
       <section className="space-y-4">
