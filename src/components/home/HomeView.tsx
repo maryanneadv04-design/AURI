@@ -473,77 +473,29 @@ export const HomeView: React.FC<HomeViewProps> = ({
         </div>
       </section>
 
-      {/* 4. Featured Artists Section */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-xs font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
-              Artistas em Destaque
-            </span>
-            <h2 className="text-xl sm:text-2xl font-bold font-display text-slate-900 dark:text-white mt-0.5">
-              Conecte-se com quem cria a sua trilha sonora
-            </h2>
-          </div>
-          <button
-            onClick={() => onOpenSearch()}
-            className="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline"
-          >
-            Explorar todos
-          </button>
-        </div>
+      
+{/* 4. Featured Artists Section */}
+<section className="space-y-4">
+  <div>
+    <span className="text-xs font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
+      Artistas em Destaque
+    </span>
+    <h2 className="text-xl sm:text-2xl font-bold font-display text-slate-900 dark:text-white mt-0.5">
+      Descubra novos talentos
+    </h2>
+  </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {MOCK_ARTISTS.slice(0, 3).map((artist) => (
-            <div
-              key={artist.id}
-              onClick={() => onOpenArtist(artist.name)}
-              className="group p-5 rounded-3xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#0B132B]/60 hover:border-sky-400/50 cursor-pointer transition-all shadow-sm hover:shadow-md flex flex-col justify-between"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center gap-3.5">
-                  <div className="relative w-14 h-14 rounded-2xl overflow-hidden shrink-0 border border-sky-400/30 bg-slate-900 shadow">
-                    <img
-                      src={artist.avatar}
-                      alt={artist.name}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      referrerPolicy="no-referrer"
-                    />
-                  </div>
+  <div className="p-8 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center">
+    <Headphones className="w-8 h-8 mx-auto mb-3 text-sky-500" />
+    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+      Novos artistas em breve
+    </h3>
+    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
+      Este espaço será preenchido quando artistas fizerem parte da comunidade AURI.
+    </p>
+  </div>
+</section>
 
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5">
-                      <h4 className="text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-sky-500 transition-colors">
-                        {artist.name}
-                      </h4>
-                    </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 truncate">
-                      {artist.genres[0]} · {artist.origin}
-                    </p>
-                    <span className="text-[10px] text-sky-600 dark:text-sky-400 font-semibold block mt-0.5">
-                      {artist.musicalAffinity}% Sintonia com você
-                    </span>
-                  </div>
-                </div>
-
-                <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2 leading-relaxed">
-                  {artist.bio}
-                </p>
-              </div>
-
-              <div className="pt-4 mt-3 border-t border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs">
-                <span className="text-[11px] text-slate-400">
-                  {new Intl.NumberFormat('pt-BR').format(artist.monthlyListeners)} ouvintes
-                </span>
-
-                <span className="font-semibold text-sky-600 dark:text-sky-400 group-hover:underline flex items-center gap-1">
-                  <span>Ver Biografia & Faixas</span>
-                  <span>→</span>
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
 
       {/* 5. Curated Community Playlists */}
       <section className="space-y-4">
