@@ -497,68 +497,29 @@ export const HomeView: React.FC<HomeViewProps> = ({
 </section>
 
 
-      {/* 5. Curated Community Playlists */}
-      <section className="space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <span className="text-xs font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
-              Playlists em Destaque
-            </span>
-            <h2 className="text-xl sm:text-2xl font-bold font-display text-slate-900 dark:text-white mt-0.5">
-              Criadas pela comunidade AURI
-            </h2>
-          </div>
-          <button
-            onClick={() => onNavigate('playlists')}
-            className="text-xs font-semibold text-sky-600 dark:text-sky-400 hover:underline"
-          >
-            Ver todas
-          </button>
-        </div>
+      
+{/* 5. Curated Community Playlists */}
+<section className="space-y-4">
+  <div>
+    <span className="text-xs font-semibold text-sky-600 dark:text-sky-400 uppercase tracking-wider">
+      Playlists em Destaque
+    </span>
+    <h2 className="text-xl sm:text-2xl font-bold font-display text-slate-900 dark:text-white mt-0.5">
+      Trilhas criadas pela comunidade
+    </h2>
+  </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-          {MOCK_PLAYLISTS.map((pl) => (
-            <div
-              key={pl.id}
-              onClick={() => {
-                if (pl.tracks.length > 0) {
-                  playTrack(pl.tracks[0]);
-                }
-              }}
-              className="group p-4 rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-[#0B132B]/50 hover:border-sky-400/40 transition-all cursor-pointer shadow-sm hover:shadow-md"
-            >
-              <div className="relative aspect-video rounded-xl overflow-hidden mb-3 bg-slate-900">
-                <img
-                  src={pl.coverUrl}
-                  alt={pl.title}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                  referrerPolicy="no-referrer"
-                />
-                <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-black/60 text-sky-300 backdrop-blur-md">
-                  {pl.trackCount} faixas
-                </div>
-              </div>
+  <div className="p-8 rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 text-center">
+    <Sparkles className="w-8 h-8 mx-auto mb-3 text-sky-500" />
+    <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+      Suas playlists terão seu espaço aqui
+    </h3>
+    <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
+      Quando novas playlists forem criadas na AURI, elas aparecerão neste espaço.
+    </p>
+  </div>
+</section>
 
-              <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-sky-500 transition-colors">
-                {pl.title}
-              </h4>
-              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 line-clamp-2">
-                {pl.description}
-              </p>
-
-              <div className="flex items-center gap-2 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800/60 text-xs text-slate-500 dark:text-slate-400">
-                <img
-                  src={pl.creatorAvatar}
-                  alt={pl.creatorName}
-                  className="w-4 h-4 rounded-full object-cover"
-                  referrerPolicy="no-referrer"
-                />
-                <span>Por {pl.creatorName}</span>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
     </div>
   );
 };
