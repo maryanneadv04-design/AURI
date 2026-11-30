@@ -19,7 +19,7 @@ interface PlaylistsViewProps {
 }
 
 export const PlaylistsView: React.FC<PlaylistsViewProps> = () => {
-  const { playTrack, currentTrack, isPlaying } = useAudio();
+  const { user } = useAuth(); 
 
   const [playlists, setPlaylists] = useState<Playlist[]>(MOCK_PLAYLISTS);
   const [selectedPlaylist, setSelectedPlaylist] = useState<Playlist>(MOCK_PLAYLISTS[0]);
