@@ -21,9 +21,7 @@ interface PlaylistsViewProps {
 export const PlaylistsView: React.FC<PlaylistsViewProps> = () => {
   const { user } = useAuth(); 
 
-  const [playlists, setPlaylists] = useState<Playlist[]>(MOCK_PLAYLISTS);
-  const [selectedPlaylist, setSelectedPlaylist] = useState<Playlist>(MOCK_PLAYLISTS[0]);
-  const [showCreateModal, setShowCreateModal] = useState(false);
+  const [selectedTrackIds, setSelectedTrackIds] = useState<string[]>([]);
 
   // New playlist form states
   const [newTitle, setNewTitle] = useState('');
