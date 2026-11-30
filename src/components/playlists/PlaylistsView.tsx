@@ -9,9 +9,10 @@ import {
   PlusCircle,
   Check,
 } from 'lucide-react';
-import { Playlist, Track } from '../../types';
-import { MOCK_PLAYLISTS, MOCK_TRACKS, CURRENT_USER, AURI_IMAGES } from '../../data/mockData';
+import { Playlist } from '../../types';
+import { MOCK_TRACKS, AURI_IMAGES } from '../../data/mockData';
 import { useAudio } from '../../context/AudioContext';
+import { useAuth } from '../../context/AuthContext'; 
 
 interface PlaylistsViewProps {
   onOpenCreatePlaylist: () => void;
