@@ -1,5 +1,8 @@
 import { Track, Playlist, UserProfile, Post, ChatGroup, ChatMessage, Artist } from '../types';
-
+import auriLogo from '../assets/images/auri_official_icon.png';
+import heroAlbum from '../assets/images/auri_hero_album_1793890760901.jpg';
+import indieCover from '../assets/images/auri_indie_cover_1793890761411.jpg';
+import communityBanner from '../assets/images/auri_community_banner_1793890762296.jpg';
 export const AURI_IMAGES = {
   logo: auriLogo,
   heroAlbum: heroAlbum,
