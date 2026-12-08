@@ -1,10 +1,10 @@
 import { Track, Playlist, UserProfile, Post, ChatGroup, ChatMessage, Artist } from '../types';
 
 export const AURI_IMAGES = {
-  logo: '/src/assets/images/auri_official_icon.png',
-  heroAlbum: '/src/assets/images/auri_hero_album_1793890760901.jpg',
-  indieCover: '/src/assets/images/auri_indie_cover_1793890761411.jpg',
-  communityBanner: '/src/assets/images/auri_community_banner_1793890762296.jpg',
+  logo: auriLogo,
+  heroAlbum: heroAlbum,
+  indieCover: indieCover,
+  communityBanner: communityBanner,
 };
 
 export const MOCK_TRACKS: Track[] = [
