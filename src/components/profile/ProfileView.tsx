@@ -104,7 +104,7 @@ const handleAvatarChange = (e: React.ChangeEvent<HTMLInputElement>) => {
             <div className="flex flex-col sm:flex-row items-center sm:items-end gap-4 text-center sm:text-left">
               <div className="relative">
                 <img
-                  src={user.avatar}
+                  src={user.avatar || AURI_IMAGES.logo}
                   alt={user.name}
                   className="w-24 h-24 sm:w-28 sm:h-28 rounded-full object-cover border-4 border-white dark:border-[#070B14] shadow-2xl"
                   referrerPolicy="no-referrer"
