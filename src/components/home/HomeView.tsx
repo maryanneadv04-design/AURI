@@ -16,12 +16,9 @@ import {
 import { Track, UserProfile } from '../../types';
 import {
   MOCK_TRACKS,
-  MOCK_USERS,
   AURI_IMAGES,
-  MOCK_PLAYLISTS,
   MUSICAL_STYLES,
-  MOCK_ARTISTS,
-} from '../../data/mockData';
+} from '../../data/mockData'; 
 import { useAudio } from '../../context/AudioContext';
 import { NavTab } from '../layout/Navbar';
 import { PWAInstallButton } from '../pwa/PWAInstallButton';
