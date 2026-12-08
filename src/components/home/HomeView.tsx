@@ -8,9 +8,7 @@ import {
   Compass,
   Headphones,
   Check,
-  Search,
-  UserCheck,
-  UserPlus,
+  Search, 
   Clock,
 } from 'lucide-react';
 import { Track, UserProfile } from '../../types';
