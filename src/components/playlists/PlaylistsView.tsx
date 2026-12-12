@@ -20,6 +20,26 @@ interface PlaylistsViewProps {
 
 export const PlaylistsView: React.FC<PlaylistsViewProps> = () => {
   const { user } = useAuth(); 
+const { playTrack, currentTrack, isPlaying } = useAudio();
+
+const [playlists, setPlaylists] = useState<Playlist[]>(user.playlists || []);
+
+const [selectedPlaylist, setSelectedPlaylist] = useState<Playlist>(
+  user.playlists?.[0] || {
+    id: 'empty',
+    title: 'Sua primeira playlist',
+    description: 'Crie sua primeira coleção musical.',
+    coverUrl: AURI_IMAGES.heroAlbum,
+    creatorName: user.name,
+    creatorAvatar: user.avatar || AURI_IMAGES.logo,
+    trackCount: 0,
+    tracks: [],
+    isPublic: true,
+    affinityTag: 'Sua sintonia',
+  }
+);
+
+const [showCreateModal, setShowCreateModal] = useState(false);
 
   const [selectedTrackIds, setSelectedTrackIds] = useState<string[]>([
   MOCK_TRACKS[0].id,
