@@ -41,10 +41,6 @@ const [selectedPlaylist, setSelectedPlaylist] = useState<Playlist>(
 
 const [showCreateModal, setShowCreateModal] = useState(false);
 
-  const [selectedTrackIds, setSelectedTrackIds] = useState<string[]>([
-  MOCK_TRACKS[0].id,
-  MOCK_TRACKS[1].id,
-]); 
 
   // New playlist form states
   const [newTitle, setNewTitle] = useState('');
